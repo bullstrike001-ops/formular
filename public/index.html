@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Eveniment 1 Aprilie</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f0f4f9;
+      font-family: 'Google Sans', Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      transition: background 0.3s;
+    }
+
+    /* ── Form view ── */
+    .form-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 0 40px 0;
+    }
+
+    .header-bar {
+      background: #673ab7;
+      height: 10px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+      margin: 12px 12px 0 12px;
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      border-top: 10px solid #673ab7;
+      padding: 24px;
+    }
+
+    .form-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .form-description {
+      font-size: 14px;
+      color: #70757a;
+    }
+
+    .question-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+      margin: 12px 12px 0 12px;
+      padding: 24px;
+    }
+
+    .question-text {
+      font-size: 16px;
+      color: #202124;
+      margin-bottom: 20px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .star {
+      font-size: 36px;
+      cursor: pointer;
+      color: #dadce0;
+      transition: color 0.15s, transform 0.1s;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .star:hover,
+    .star.active {
+      color: #fbbc04;
+    }
+
+    .star:active {
+      transform: scale(1.2);
+    }
+
+    .submit-bar {
+      margin: 16px 12px 0 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .submit-btn {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .25px;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    .footer-logo {
+      text-align: center;
+      margin-top: 32px;
+      color: #70757a;
+      font-size: 13px;
+    }
+
+    .footer-logo span {
+      font-weight: 700;
+      color: #4285f4;
+    }
+    .footer-logo span.o1 { color: #ea4335; }
+    .footer-logo span.o2 { color: #fbbc04; }
+    .footer-logo span.o3 { color: #4285f4; }
+    .footer-logo span.o4 { color: #34a853; }
+    .footer-logo span.o5 { color: #ea4335; }
+    .footer-logo span.o6 { color: #4285f4; }
+
+    /* ── Prank view ── */
+    #prank {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #fff;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+
+    #prank.show {
+      display: flex;
+    }
+
+    .cert-text {
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+      max-width: 520px;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .cert-title {
+      font-size: clamp(22px, 6vw, 40px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    .cert-line {
+      font-size: clamp(16px, 4vw, 24px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    /* ── Confetti ── */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      z-index: 10000;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(0)   rotate(0deg); opacity: 0.9; }
+      90%  { opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .form-card-header { padding: 18px; }
+      .form-title { font-size: 22px; }
+      .question-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Google Form UI ── -->
+  <div class="form-wrapper" id="formView">
+    <div class="form-card">
+      <div class="form-card-header">
+        <div class="form-title">Feedback Eveniment 1 Aprilie</div>
+        <div class="form-description">* Câmpuri obligatorii</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-text">Cât de utilă a fost întâlnirea de azi? <span style="color:#d93025">*</span></div>
+      <div class="stars" id="stars">
+        <span class="star" data-value="1" role="button" aria-label="1 stea">★</span>
+        <span class="star" data-value="2" role="button" aria-label="2 stele">★</span>
+        <span class="star" data-value="3" role="button" aria-label="3 stele">★</span>
+        <span class="star" data-value="4" role="button" aria-label="4 stele">★</span>
+        <span class="star" data-value="5" role="button" aria-label="5 stele">★</span>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <button class="submit-btn" id="submitBtn">TRIMITE</button>
+    </div>
+
+    <div class="footer-logo">
+      <span class="o1">G</span><span class="o2">o</span><span class="o3">o</span><span class="o4">g</span><span class="o5">l</span><span class="o6">e</span>&nbsp;Formulare
+    </div>
+  </div>
+
+  <!-- ── Prank screen ── -->
+  <div id="prank">
+    <div class="cert-text">
+      <div class="cert-title">CERTIFICAT OFICIAL DE ABSOLVIRE</div>
+      <div class="cert-line">&nbsp;</div>
+      <div class="cert-line">Modulul: Cum să iei țeapă de 3 ori în aceeași seară.</div>
+      <div class="cert-line">&nbsp;</div>
+      <div class="cert-line">Nota: 10 / 10</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var COLORS = ['#e74c3c','#f39c12','#2ecc71','#3498db','#9b59b6','#1abc9c','#e91e63','#ff5722'];
+
+      function triggerPrank() {
+        // Hide form
+        document.getElementById('formView').style.display = 'none';
+        // Show prank
+        var prank = document.getElementById('prank');
+        prank.classList.add('show');
+        // Start confetti
+        launchConfetti();
+      }
+
+      // ── Stars interaction ──
+      var stars = document.querySelectorAll('.star');
+      stars.forEach(function (star) {
+        star.addEventListener('click', function () {
+          triggerPrank();
+        });
+      });
+
+      // ── Submit button ──
+      document.getElementById('submitBtn').addEventListener('click', function () {
+        triggerPrank();
+      });
+
+      // ── Confetti ──
+      function randomBetween(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createPiece() {
+        var el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = randomBetween(0, 100) + 'vw';
+        el.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+        el.style.width = randomBetween(7, 13) + 'px';
+        el.style.height = randomBetween(10, 18) + 'px';
+        var duration = randomBetween(2.5, 5);
+        var delay = randomBetween(0, 3);
+        el.style.animationDuration = duration + 's';
+        el.style.animationDelay = delay + 's';
+        document.body.appendChild(el);
+        // Remove after animation ends
+        el.addEventListener('animationend', function () {
+          el.remove();
+        });
+      }
+
+      function launchConfetti() {
+        // Create initial burst
+        for (var i = 0; i < 120; i++) {
+          createPiece();
+        }
+        // Keep adding pieces for a few seconds
+        var rounds = 0;
+        var interval = setInterval(function () {
+          for (var j = 0; j < 20; j++) {
+            createPiece();
+          }
+          rounds++;
+          if (rounds >= 5) {
+            clearInterval(interval);
+          }
+        }, 800);
+      }
+    })();
+  </script>
+</body>
+</html>
