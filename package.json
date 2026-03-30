@@ -1,0 +1,12 @@
+{
+  "name": "formular",
+  "version": "1.0.0",
+  "description": "Fake Google Form prank app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
